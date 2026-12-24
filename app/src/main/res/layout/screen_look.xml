@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/look_theme" />
+            <LinearLayout
+                android:id="@+id/themeButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:weightSum="3" />
+
+            <com.raizo.standingfromtheedge.ui.PiePreviewView
+                android:id="@+id/lookPreview"
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginTop="12dp"
+                android:background="?attr/raizoInputDrawable" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/look_pie_size" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <SeekBar
+                    android:id="@+id/pieSizeSeek"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="135"
+                    android:progress="55" />
+                <TextView
+                    android:id="@+id/pieSizeValue"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="?attr/raizoText"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView style="@style/CardTitle" android:layout_marginTop="12dp" android:text="@string/look_cursor_color" />
+            <LinearLayout
+                android:id="@+id/cursorColors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+
+            <Switch
+                android:id="@+id/cursorTrail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/look_cursor_trail"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

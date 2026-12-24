@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView style="@style/CardBody" android:text="@string/slices_hint" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/slices_side" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/sideLeft"
+                    style="@style/SmallButton"
+                    android:text="@string/side_left" />
+                <Button
+                    android:id="@+id/sideRight"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/side_right" />
+            </LinearLayout>
+
+            <TextView style="@style/CardTitle" android:layout_marginTop="12dp" android:text="@string/slices_context" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/ctxDefault"
+                    style="@style/SmallButton"
+                    android:text="@string/context_default" />
+                <Button
+                    android:id="@+id/ctxLandscape"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="4dp"
+                    android:text="@string/context_landscape" />
+                <Button
+                    android:id="@+id/ctxKeyboard"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="4dp"
+                    android:text="@string/context_keyboard" />
+                <Button
+                    android:id="@+id/ctxApps"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="4dp"
+                    android:text="@string/context_apps" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/slices_inner_color" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/innerColorSwatch"
+                    android:layout_width="48dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/raizoInputDrawable" />
+                <Button
+                    android:id="@+id/innerColorPick"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="10dp"
+                    android:text="@string/slices_choose_color" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/slices_list" />
+            <LinearLayout
+                android:id="@+id/sliceList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/addSlice"
+                    style="@style/SmallButton"
+                    android:text="@string/slices_add" />
+                <Button
+                    android:id="@+id/resetSlices"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/slices_reset" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/chooseContextApps"
+                style="@style/SmallButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/slices_choose_apps" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

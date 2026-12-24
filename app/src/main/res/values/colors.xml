@@ -3,4 +3,6 @@
     <color name="espresso">#5D4033</color>
     <color name="muted_brown">#6B5444</color>
     <color name="entry_bg">#121214</color>
+    <color name="entry_titanium">#9FA3A8</color>
+    <color name="entry_sheen">#D8DCE0</color>
 </resources>

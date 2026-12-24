@@ -1,0 +1,89 @@
+<resources>
+    <!-- NavBarPlus default: warm cream and espresso like the wood reference. -->
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="raizoBackground">#EADBC8</item>
+        <item name="raizoSurface">#F4E9DA</item>
+        <item name="raizoBorder">#6B5444</item>
+        <item name="raizoText">#5D4033</item>
+        <item name="raizoMuted">#6B5444</item>
+        <item name="raizoAccent">#5D4033</item>
+        <item name="raizoCardDrawable">@drawable/card_bg</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#5D4033</item>
+        <item name="android:navigationBarColor">#5D4033</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppTheme.Expressive">
+        <item name="raizoBackground">#F6E3D3</item>
+        <item name="raizoSurface">#FFF3E7</item>
+        <item name="raizoBorder">#C25E3A</item>
+        <item name="raizoText">#4A281C</item>
+        <item name="raizoMuted">#8C4B33</item>
+        <item name="raizoAccent">#D26035</item>
+        <item name="android:statusBarColor">#C25E3A</item>
+        <item name="android:navigationBarColor">#C25E3A</item>
+    </style>
+
+    <style name="AppTheme.Glass">
+        <item name="raizoBackground">#DCE4EA</item>
+        <item name="raizoSurface">#EFF4F8</item>
+        <item name="raizoBorder">#7B94A6</item>
+        <item name="raizoText">#2C3E4C</item>
+        <item name="raizoMuted">#536C7D</item>
+        <item name="raizoAccent">#3D7EA6</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_glass</item>
+        <item name="android:statusBarColor">#536C7D</item>
+        <item name="android:navigationBarColor">#536C7D</item>
+    </style>
+
+    <style name="AppTheme.Noir">
+        <item name="raizoBackground">#17181B</item>
+        <item name="raizoSurface">#23252A</item>
+        <item name="raizoBorder">#8D8D93</item>
+        <item name="raizoText">#ECE7DF</item>
+        <item name="raizoMuted">#B0A9A0</item>
+        <item name="raizoAccent">#D6C7B2</item>
+        <item name="android:statusBarColor">#23252A</item>
+        <item name="android:navigationBarColor">#23252A</item>
+    </style>
+
+    <style name="AppTheme.Dot">
+        <item name="raizoBackground">#E7D9C6</item>
+        <item name="raizoSurface">#F3E8D8</item>
+        <item name="raizoBorder">#5D4033</item>
+        <item name="raizoText">#4B3227</item>
+        <item name="raizoMuted">#6B5444</item>
+        <item name="raizoAccent">#7B4F35</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_dot</item>
+        <item name="android:statusBarColor">#5D4033</item>
+        <item name="android:navigationBarColor">#5D4033</item>
+    </style>
+
+    <style name="AppTheme.Retro">
+        <item name="raizoBackground">#DFC99F</item>
+        <item name="raizoSurface">#F1E2BF</item>
+        <item name="raizoBorder">#3E3228</item>
+        <item name="raizoText">#3E3228</item>
+        <item name="raizoMuted">#6B5444</item>
+        <item name="raizoAccent">#A6512E</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_sharp</item>
+        <item name="raizoButtonDrawable">@drawable/btn_sharp</item>
+        <item name="raizoInputDrawable">@drawable/input_sharp</item>
+        <item name="android:statusBarColor">#3E3228</item>
+        <item name="android:navigationBarColor">#3E3228</item>
+    </style>
+
+    <!-- Dark entry screen shown on every launch. -->
+    <style name="EntryTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/entry_bg</item>
+        <item name="android:statusBarColor">@color/entry_bg</item>
+        <item name="android:navigationBarColor">@color/entry_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

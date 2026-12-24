@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/entry_bg">
+
+    <com.raizo.standingfromtheedge.ui.EntryArtView
+        android:id="@+id/entryArt"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/entryText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/entry_title"
+            android:textColor="#F3ECE2"
+            android:textSize="54sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"
+            android:shadowColor="#88000000"
+            android:shadowDx="0dp"
+            android:shadowDy="2dp"
+            android:shadowRadius="10dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/entry_subtitle"
+            android:textColor="#C9B49E"
+            android:textSize="17sp"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:text="@string/entry_skip"
+            android:textColor="#7E8288"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>

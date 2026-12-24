@@ -1,0 +1,13 @@
+<resources>
+    <declare-styleable name="RaizoTheme">
+        <attr name="raizoBackground" format="color" />
+        <attr name="raizoSurface" format="color" />
+        <attr name="raizoBorder" format="color" />
+        <attr name="raizoText" format="color" />
+        <attr name="raizoMuted" format="color" />
+        <attr name="raizoAccent" format="color" />
+        <attr name="raizoCardDrawable" format="reference" />
+        <attr name="raizoButtonDrawable" format="reference" />
+        <attr name="raizoInputDrawable" format="reference" />
+    </declare-styleable>
+</resources>
