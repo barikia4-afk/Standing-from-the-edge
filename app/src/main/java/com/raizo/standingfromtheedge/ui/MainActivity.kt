@@ -71,7 +71,6 @@ class MainActivity : Activity() {
 
         OverlayController.attach(application)
         ShizukuBridge.startWatching(applicationContext)
-        ShizukuBridge.addStateListener(shizukuListener)
         installFeatureHooks()
         if (savedInstanceState != null) currentTab = savedInstanceState.getInt(KEY_TAB, 0)
 
@@ -82,6 +81,10 @@ class MainActivity : Activity() {
         wireLook()
         wireHandle()
         wireSettings()
+        // Register AFTER the screens exist: addStateListener calls the listener
+        // immediately, and the listener writes into views inside screen_home.
+        // Registering earlier crashed the app on every launch with a NullPointerException.
+        ShizukuBridge.addStateListener(shizukuListener)
         refreshAll()
         switchTab(currentTab)
 
@@ -292,8 +295,10 @@ class MainActivity : Activity() {
 
     private fun refreshShizuku() {
         val status = ShizukuBridge.status(this)
-        findViewById<TextView>(R.id.shizukuStatus).text = ShizukuBridge.statusText(this, status)
-        findViewById<Button>(R.id.shizukuGrant).isEnabled = status == ShizukuBridge.Status.DENIED
+        // Null-safe: these views live in screen_home and may not exist yet if a
+        // Shizuku callback arrives before the screens are built.
+        findViewById<TextView>(R.id.shizukuStatus)?.text = ShizukuBridge.statusText(this, status)
+        findViewById<Button>(R.id.shizukuGrant)?.isEnabled = status == ShizukuBridge.Status.DENIED
     }
 
     private fun runSelfTest() {

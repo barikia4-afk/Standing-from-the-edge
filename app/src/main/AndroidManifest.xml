@@ -78,6 +78,17 @@
             android:name=".shizuku.CoreUserService"
             android:exported="false" />
 
+        <!-- Required by the official Shizuku API: this is how the Shizuku app
+             delivers the privileged binder to us. Without it Shizuku can never
+             connect, even when it is installed and running. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
         <receiver
             android:name=".overlay.BootCompletedReceiver"
             android:exported="false">
