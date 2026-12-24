@@ -209,10 +209,9 @@ object OverlayController {
     /** Forwards handle-owned pointer moves to the active pie so highlight tracks the finger. */
     fun onPiePointerMove(rawX: Float, rawY: Float) {
         val pie = activePie ?: return
-        val lp = activePieParams ?: return
         val ev = MotionEvent.obtain(
             android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
-            MotionEvent.ACTION_MOVE, rawX - lp.x, rawY - lp.y, 0
+            MotionEvent.ACTION_MOVE, rawX, rawY, 0
         )
         runCatching { pie.dispatchTouchEvent(ev) }
         ev.recycle()
@@ -221,10 +220,9 @@ object OverlayController {
     /** Retracts the menu on release and forwards the final touch for slice selection. */
     fun onPiePointerUp(rawX: Float, rawY: Float) {
         val pie = activePie ?: return
-        val lp = activePieParams ?: return
         val ev = MotionEvent.obtain(
             android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
-            MotionEvent.ACTION_UP, rawX - lp.x, rawY - lp.y, 0
+            MotionEvent.ACTION_UP, rawX, rawY, 0
         )
         runCatching { pie.dispatchTouchEvent(ev) }
         ev.recycle()

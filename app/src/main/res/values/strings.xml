@@ -72,6 +72,7 @@
 
     <string name="look_theme">Theme preset</string>
     <string name="look_pie_size">Pie radius</string>
+    <string name="look_inner_colors">Inner circle colors (default menus)</string>
     <string name="look_cursor_color">Cursor color</string>
     <string name="look_cursor_trail">Cursor trail</string>
     <string name="look_preview">Preview</string>
@@ -118,6 +119,14 @@
 
     <string name="ai_preview_title">Preview before sending</string>
     <string name="ai_preview_note">Screen text is read only when you tap the slice. Password fields are never read. Review the text below before sending it to your endpoint.</string>
+    <string name="ai_screen_text_label">Screen text to send</string>
+    <string name="ai_instruction_label">Instruction</string>
+    <string name="ai_no_screen_text">No readable screen text found. Edit this field to supply text.</string>
+    <string name="ai_prompt_ask">Explain what is on this screen, briefly.</string>
+    <string name="ai_prompt_translate">Translate the following text accurately:</string>
+    <string name="ai_prompt_default">Help me with the following screen text:</string>
+    <string name="ai_prompt_empty">Enter a prompt or some text first</string>
+    <string name="ai_request_failed">Request failed: %1$s</string>
     <string name="ai_send">Send to endpoint</string>
     <string name="ai_result_title">Assistant reply</string>
     <string name="ai_config_missing">Set the AI base URL and model in Settings first.</string>

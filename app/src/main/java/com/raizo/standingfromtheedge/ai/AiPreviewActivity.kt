@@ -46,20 +46,20 @@ class AiPreviewActivity : Activity() {
 
         val screenText = runCatching { EdgeAccessibilityService.instance?.readScreenText() }
             .getOrNull().orEmpty()
-        textPreview.setText(screenText.ifEmpty { "No readable screen text found. Edit this field to supply text." })
+        textPreview.setText(screenText.ifEmpty { getString(R.string.ai_no_screen_text) })
 
         language.setText(store.settings.keyboardLanguage.ifBlank { "English" })
         prompt.setText(when (actionId) {
-            Actions.AI_ASK_PAGE -> "Explain what is on this screen, briefly."
-            Actions.AI_TRANSLATE -> "Translate the following text accurately:"
-            else -> "Help me with the following screen text:"
+            Actions.AI_ASK_PAGE -> getString(R.string.ai_prompt_ask)
+            Actions.AI_TRANSLATE -> getString(R.string.ai_prompt_translate)
+            else -> getString(R.string.ai_prompt_default)
         })
 
         send.setOnClickListener {
             val instruction = prompt.text.toString().trim()
             val content = instruction + "\n\n" + textPreview.text.toString().trim()
             if (content.isBlank()) {
-                Toast.makeText(this, "Enter a prompt or some text first", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.ai_prompt_empty), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val finalInstruction = if (actionId == Actions.AI_TRANSLATE) {
@@ -74,7 +74,7 @@ class AiPreviewActivity : Activity() {
             AiClient.send(store, finalInstruction, finalContent) { result ->
                 progress.visibility = View.GONE
                 send.isEnabled = true
-                reply.text = result.getOrElse { "Request failed: ${it.message}" }
+                reply.text = result.getOrElse { getString(R.string.ai_request_failed, it.message ?: "unknown error") }
             }
         }
         findViewById<Button>(R.id.aiCancel).setOnClickListener { finish() }

@@ -493,6 +493,17 @@ class MainActivity : Activity() {
         bindSeek(R.id.pieSizeSeek, 95, 230) { value ->
             store.settings.pieSizeDp = value; store.save(); refreshLook()
         }
+        for (side in listOf(SettingsStore.Side.LEFT, SettingsStore.Side.RIGHT)) {
+            val pickId = if (side == SettingsStore.Side.LEFT) R.id.innerLeftPick else R.id.innerRightPick
+            findViewById<Button>(pickId).setOnClickListener {
+                val pie = store.pieConfig(side, SettingsStore.ContextKey.DEFAULT)
+                showColorPicker(pie.innerColor) { color ->
+                    pie.innerColor = color
+                    store.save()
+                    refreshLook()
+                }
+            }
+        }
         bindSwitch(R.id.cursorTrail) { checked ->
             store.settings.cursor.trail = checked; store.save(); refreshLook()
         }
@@ -525,9 +536,12 @@ class MainActivity : Activity() {
         findViewById<SeekBar>(R.id.pieSizeSeek).progress = s.pieSizeDp - 95
         findViewById<TextView>(R.id.pieSizeValue).text = "${s.pieSizeDp} dp"
         findViewById<Switch>(R.id.cursorTrail).isChecked = s.cursor.trail
-        val pie = store.pieConfig(SettingsStore.Side.RIGHT, SettingsStore.ContextKey.DEFAULT)
+        val leftPie = store.pieConfig(SettingsStore.Side.LEFT, SettingsStore.ContextKey.DEFAULT)
+        val rightPie = store.pieConfig(SettingsStore.Side.RIGHT, SettingsStore.ContextKey.DEFAULT)
+        findViewById<View>(R.id.innerLeftSwatch).setBackgroundColor(leftPie.innerColor)
+        findViewById<View>(R.id.innerRightSwatch).setBackgroundColor(rightPie.innerColor)
         findViewById<PiePreviewView>(R.id.lookPreview).render(
-            ThemePalette.byId(s.themePreset), pie.innerColor, pie.slices,
+            ThemePalette.byId(s.themePreset), rightPie.innerColor, rightPie.slices,
             s.cursor.color, s.cursor.trail
         )
     }
@@ -657,7 +671,12 @@ class MainActivity : Activity() {
             store.save()
             toast("AI settings saved")
         }
-        findViewById<EditText>(R.id.aiKey).setOnClickListener { it.tag = "cleared" }
+        findViewById<EditText>(R.id.aiKey).setOnClickListener { field ->
+            if (field.tag == "placeholder") {
+                field.setText("")
+                field.tag = "cleared"
+            }
+        }
 
         findViewById<Button>(R.id.backupBtn).setOnClickListener {
             val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {

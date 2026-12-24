@@ -23,7 +23,7 @@
         <TextView
             style="@style/CardTitle"
             android:layout_marginTop="12dp"
-            android:text="Screen text to send" />
+            android:text="@string/ai_screen_text_label" />
         <EditText
             android:id="@+id/aiTextPreview"
             android:layout_width="match_parent"
@@ -40,7 +40,7 @@
         <TextView
             style="@style/CardTitle"
             android:layout_marginTop="12dp"
-            android:text="Instruction" />
+            android:text="@string/ai_instruction_label" />
         <EditText
             android:id="@+id/aiPrompt"
             android:layout_width="match_parent"
