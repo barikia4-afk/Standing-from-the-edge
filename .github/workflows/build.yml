@@ -7,8 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+# contents: write lets the job publish the built APK as a release asset.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,3 +41,19 @@ jobs:
           name: standing-from-the-edge-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      # Publish the same APK to a rolling "latest" release so there is always a
+      # stable direct download link. The --clobber flag replaces the old asset,
+      # and the shared debug keystore keeps every build updatable in place.
+      - name: Publish APK to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest app/build/outputs/apk/debug/*.apk --clobber
+          else
+            gh release create latest app/build/outputs/apk/debug/*.apk \
+              --title "Standing from the edge - debug APK" \
+              --notes "Installable debug APK built automatically by GitHub Actions from the newest green commit. Signed with the checked-in debug key, so each release installs as an update over the previous one." \
+              --target "$GITHUB_SHA"
+          fi
