@@ -53,6 +53,33 @@ class CoreUserService : Service() {
             return press && release
         }
 
+        override fun injectScroll(x: Float, y: Float, deltaY: Float): Boolean {
+            return runCatching {
+                val input = getSystemService(InputManager::class.java) ?: return false
+                val now = SystemClock.uptimeMillis()
+                val props = android.view.MotionEvent.PointerProperties().apply {
+                    id = 0
+                    toolType = InputDevice.TOOL_TYPE_MOUSE
+                }
+                val coords = android.view.MotionEvent.PointerCoords().apply {
+                    setAxisValue(android.view.MotionEvent.AXIS_X, x)
+                    setAxisValue(android.view.MotionEvent.AXIS_Y, y)
+                    setAxisValue(android.view.MotionEvent.AXIS_VSCROLL, deltaY)
+                }
+                val event = MotionEvent.obtain(
+                    now, now, MotionEvent.ACTION_SCROLL, 1,
+                    arrayOf(props), arrayOf(coords), 0, 0, 1f, 1f, 0, 0,
+                    InputDevice.SOURCE_MOUSE, 0
+                )
+                val method = InputManager::class.java.getMethod(
+                    "injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType
+                )
+                val ok = method.invoke(input, event, 0) as Boolean
+                event.recycle()
+                ok
+            }.getOrDefault(false)
+        }
+
         override fun injectKey(keyCode: Int): Boolean {
             return runCatching {
                 val input = getSystemService(InputManager::class.java) ?: return false

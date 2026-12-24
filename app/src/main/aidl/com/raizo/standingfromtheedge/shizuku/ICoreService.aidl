@@ -9,6 +9,7 @@ interface ICoreService {
     boolean injectMouse(int action, float x, float y, int buttons);
     boolean injectKey(int keyCode);
     boolean clickAt(float x, float y);
+    boolean injectScroll(float x, float y, float deltaY);
     boolean runShell(String command);
     boolean takeScreenshot();
 }

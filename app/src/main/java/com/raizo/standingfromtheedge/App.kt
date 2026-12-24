@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import com.raizo.standingfromtheedge.overlay.CursorController
 import com.raizo.standingfromtheedge.settings.SettingsStore
 import com.raizo.standingfromtheedge.shizuku.ShizukuBridge
 
@@ -14,6 +15,7 @@ class App : Application() {
         super.onCreate()
         instance = this
         SettingsStore.init(this)
+        CursorController.attach(this)
         createOverlayChannel()
 
         // Sui is an optional root backend for the Shizuku API. Initializing it is a

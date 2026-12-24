@@ -176,6 +176,9 @@ object ShizukuBridge {
 
     fun clickAt(x: Float, y: Float): Boolean = callPrivileged { it.clickAt(x, y) }
 
+    fun injectScroll(x: Float, y: Float, deltaY: Float): Boolean =
+        callPrivileged { it.injectScroll(x, y, deltaY) }
+
     fun injectKey(keyCode: Int): Boolean = callPrivileged { it.injectKey(keyCode) }
 
     fun runShell(command: String): Boolean = callPrivileged { it.runShell(command) }
