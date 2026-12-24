@@ -54,6 +54,7 @@ android {
     buildFeatures {
         viewBinding = false
         aidl = true
+        buildConfig = true
     }
 
     packaging {

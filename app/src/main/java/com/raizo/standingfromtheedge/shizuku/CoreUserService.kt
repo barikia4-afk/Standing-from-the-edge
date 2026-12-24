@@ -28,7 +28,12 @@ class CoreUserService : Service() {
                 val now = SystemClock.uptimeMillis()
                 val event = MotionEvent.obtain(now, now, action, x, y, 0).apply {
                     source = InputDevice.SOURCE_MOUSE
-                    buttonState = buttons
+                }
+                // setButtonState is a hidden MotionEvent setter; shell identity
+                // is allowlisted so reflection succeeds in the UserService process.
+                runCatching {
+                    MotionEvent::class.java.getMethod("setButtonState", Int::class.javaPrimitiveType)
+                        .invoke(event, buttons)
                 }
                 // InputManager.injectInputEvent is a hidden platform API. Calling it
                 // by reflection is permitted only because this process runs with

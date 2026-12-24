@@ -197,7 +197,7 @@ object ShizukuBridge {
         }
     }
 
-    private inline fun callPrivileged(block: (ICoreService) -> Boolean): Boolean {
+    private inline fun callPrivileged(crossinline block: (ICoreService) -> Boolean): Boolean {
         val service = userService ?: return false
         return runCatching {
             var result = false
