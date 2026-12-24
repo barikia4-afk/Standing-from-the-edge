@@ -30,6 +30,10 @@ import com.raizo.standingfromtheedge.settings.Actions
 import com.raizo.standingfromtheedge.settings.PermissionState
 import com.raizo.standingfromtheedge.settings.SettingsStore
 import com.raizo.standingfromtheedge.settings.ThemePalette
+import com.raizo.standingfromtheedge.accessibility.EdgeAccessibilityService
+import com.raizo.standingfromtheedge.overlay.EdgeOverlayService
+import com.raizo.standingfromtheedge.overlay.FeatureHooks
+import com.raizo.standingfromtheedge.overlay.OverlayController
 import com.raizo.standingfromtheedge.shizuku.ShizukuBridge
 
 /**
@@ -57,8 +61,10 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        OverlayController.attach(application)
         ShizukuBridge.startWatching(applicationContext)
         ShizukuBridge.addStateListener(shizukuListener)
+        installFeatureHooks()
         if (savedInstanceState != null) currentTab = savedInstanceState.getInt(KEY_TAB, 0)
 
         buildScreens()
@@ -93,7 +99,30 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         ShizukuBridge.emit(ShizukuBridge.status(this))
+        syncOverlayService()
         refreshAll()
+    }
+
+    private fun syncOverlayService() {
+        if (store.settings.masterEnabled && permissions.overlayGranted()) {
+            EdgeOverlayService.start(this)
+        } else {
+            OverlayController.stop()
+            runCatching { stopService(Intent(this, EdgeOverlayService::class.java)) }
+        }
+    }
+
+    private fun installFeatureHooks() {
+        FeatureHooks.systemAction = { context, actionId ->
+            val done = EdgeAccessibilityService.instance?.performAction(actionId) == true
+            if (!done) {
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.toast_no_accessibility),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -152,6 +181,7 @@ class MainActivity : Activity() {
             if (rendering) return@setOnCheckedChangeListener
             store.settings.masterEnabled = checked
             store.save()
+            syncOverlayService()
         }
 
         tabButtons.clear()
@@ -262,6 +292,7 @@ class MainActivity : Activity() {
         val s = store.settings
         val lines = listOf(
             "Master switch: ${if (s.masterEnabled) "ON" else "OFF"}",
+            "Overlay service: ${if (OverlayController.isRunning()) "running" else "stopped"}",
             "Overlay permission: ${if (permissions.overlayGranted()) "granted" else "missing"}",
             "Accessibility service: ${if (permissions.accessibilityGranted()) "connected" else "not enabled"}",
             "Notification permission: ${if (permissions.notificationsGranted()) "granted" else "missing"}",

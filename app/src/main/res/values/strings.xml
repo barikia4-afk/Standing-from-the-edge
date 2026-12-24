@@ -12,6 +12,7 @@
 
     <string name="overlay_channel_name">Edge overlay</string>
     <string name="overlay_channel_desc">Keeps the edge handles and pie menus active</string>
+    <string name="accessibility_desc">Enables global actions, app and keyboard context detection, and pointer taps</string>
     <string name="overlay_notification_title">Standing from the edge is active</string>
     <string name="overlay_notification_text">Edge handles and pie menus are ready</string>
     <string name="overlay_paused_title">Standing from the edge is paused</string>
