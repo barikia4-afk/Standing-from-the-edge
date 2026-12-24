@@ -28,9 +28,9 @@
             android:textStyle="bold"
             android:letterSpacing="0.04"
             android:shadowColor="#88000000"
-            android:shadowDx="0dp"
-            android:shadowDy="2dp"
-            android:shadowRadius="10dp" />
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="12" />
 
         <TextView
             android:layout_width="wrap_content"
