@@ -51,7 +51,14 @@ class MainActivity : Activity() {
     private var sliceContext = SettingsStore.ContextKey.DEFAULT
     private var handleSide = SettingsStore.Side.LEFT
     private val tabButtons = mutableListOf<Button>()
-    private val shizukuListener: (ShizukuBridge.Status) -> Unit = { refreshShizuku() }
+    private val shizukuListener: (ShizukuBridge.Status) -> Unit = { status ->
+        refreshShizuku()
+        if (status == ShizukuBridge.Status.GRANTED) {
+            ShizukuBridge.startUserService(applicationContext)
+        } else {
+            ShizukuBridge.stopUserService()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val store = SettingsStore.get()
@@ -114,13 +121,13 @@ class MainActivity : Activity() {
 
     private fun installFeatureHooks() {
         FeatureHooks.systemAction = { context, actionId ->
-            val done = EdgeAccessibilityService.instance?.performAction(actionId) == true
+            val byAccessibility = EdgeAccessibilityService.instance?.performAction(actionId) == true
+            val done = byAccessibility || ShizukuBridge.performSystemAction(actionId)
             if (!done) {
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.toast_no_accessibility),
-                    Toast.LENGTH_SHORT
-                ).show()
+                val message = if (ShizukuBridge.isReady() &&
+                    (actionId == Actions.SCREENSHOT || actionId == Actions.LOCK)
+                ) R.string.toast_restricted_screen else R.string.toast_no_accessibility
+                Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -297,7 +304,8 @@ class MainActivity : Activity() {
             "Accessibility service: ${if (permissions.accessibilityGranted()) "connected" else "not enabled"}",
             "Notification permission: ${if (permissions.notificationsGranted()) "granted" else "missing"}",
             "Battery exception: ${if (permissions.batteryExempt()) "enabled" else "recommended"}",
-            "Shizuku: ${ShizukuBridge.statusText(this)}"
+            "Shizuku: ${ShizukuBridge.statusText(this)}",
+            "Shizuku user service: ${if (ShizukuBridge.isReady()) "bound" else "not bound"}"
         )
         findViewById<TextView>(R.id.testResult).text =
             getString(R.string.self_test_prefix) + "\n" + lines.joinToString("\n")

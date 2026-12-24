@@ -55,6 +55,10 @@
                 android:resource="@xml/accessibility_config" />
         </service>
 
+        <service
+            android:name=".shizuku.CoreUserService"
+            android:exported="false" />
+
         <receiver
             android:name=".overlay.BootCompletedReceiver"
             android:exported="false">
