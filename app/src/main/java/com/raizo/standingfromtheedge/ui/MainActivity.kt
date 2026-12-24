@@ -671,10 +671,12 @@ class MainActivity : Activity() {
             store.save()
             toast("AI settings saved")
         }
-        findViewById<EditText>(R.id.aiKey).setOnClickListener { field ->
-            if (field.tag == "placeholder") {
-                field.setText("")
-                field.tag = "cleared"
+        findViewById<EditText>(R.id.aiKey).apply {
+            setOnClickListener {
+                if (tag == "placeholder") {
+                    setText("")
+                    tag = "cleared"
+                }
             }
         }
 

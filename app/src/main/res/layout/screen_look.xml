@@ -64,6 +64,36 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
+            <TextView style="@style/CardTitle" android:layout_marginTop="12dp" android:text="@string/look_inner_colors" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/innerLeftPick"
+                    style="@style/SmallButton"
+                    android:text="@string/side_left" />
+                <View
+                    android:id="@+id/innerLeftSwatch"
+                    android:layout_width="36dp"
+                    android:layout_height="32dp"
+                    android:layout_marginLeft="8dp"
+                    android:background="?attr/raizoInputDrawable" />
+                <Button
+                    android:id="@+id/innerRightPick"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="16dp"
+                    android:text="@string/side_right" />
+                <View
+                    android:id="@+id/innerRightSwatch"
+                    android:layout_width="36dp"
+                    android:layout_height="32dp"
+                    android:layout_marginLeft="8dp"
+                    android:background="?attr/raizoInputDrawable" />
+            </LinearLayout>
+
             <TextView style="@style/CardTitle" android:layout_marginTop="12dp" android:text="@string/look_cursor_color" />
             <LinearLayout
                 android:id="@+id/cursorColors"
