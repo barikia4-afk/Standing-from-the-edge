@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   build:
@@ -32,7 +33,19 @@ jobs:
             --install "platforms;android-36" "build-tools;35.0.0" "platform-tools"
 
       - name: Build installable debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Report build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY=$(tail -c 50000 build.log)
+          gh issue create --repo "${GITHUB_REPOSITORY}" \
+            --title "CI build log for ${GITHUB_SHA}" \
+            --body "\`\`\`text
+          ${BODY}
+          \`\`\`"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
