@@ -30,6 +30,7 @@ import com.raizo.standingfromtheedge.settings.Actions
 import com.raizo.standingfromtheedge.settings.PermissionState
 import com.raizo.standingfromtheedge.settings.SettingsStore
 import com.raizo.standingfromtheedge.settings.ThemePalette
+import com.raizo.standingfromtheedge.settings.ThemeResources
 import com.raizo.standingfromtheedge.accessibility.EdgeAccessibilityService
 import com.raizo.standingfromtheedge.overlay.EdgeOverlayService
 import com.raizo.standingfromtheedge.overlay.FeatureHooks
@@ -792,14 +793,7 @@ class MainActivity : Activity() {
         return ContextCompat.getDrawable(this, resId)!!
     }
 
-    private fun themeFor(id: String): Int = when (id) {
-        ThemePalette.EXPRESSIVE -> R.style.AppTheme_Expressive
-        ThemePalette.GLASS -> R.style.AppTheme_Glass
-        ThemePalette.NOIR -> R.style.AppTheme_Noir
-        ThemePalette.DOT -> R.style.AppTheme_Dot
-        ThemePalette.RETRO -> R.style.AppTheme_Retro
-        else -> R.style.AppTheme
-    }
+    private fun themeFor(id: String): Int = ThemeResources.forPreset(id)
 
     private fun toast(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
