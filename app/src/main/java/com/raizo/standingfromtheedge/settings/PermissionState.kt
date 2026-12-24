@@ -9,6 +9,8 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.raizo.standingfromtheedge.App
+import com.raizo.standingfromtheedge.R
 
 /**
  * Computes live permission status for the Home checklist and supplies the

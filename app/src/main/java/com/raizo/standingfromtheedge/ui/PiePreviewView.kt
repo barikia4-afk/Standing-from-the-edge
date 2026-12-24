@@ -88,8 +88,8 @@ class PiePreviewView @JvmOverloads constructor(
             val ly = cy + kotlin.math.sin(mid).toFloat() * lr
             text.color = palette.text
             text.textSize = 10 * density
-            text.text = Actions.shortLabel(items[i])
-            canvas.drawText(text.text.toString(), lx, ly + 3.5f * density, text)
+            val label = Actions.shortLabel(items[i])
+            canvas.drawText(label, lx, ly + 3.5f * density, text)
         }
 
         fill.alpha = 255

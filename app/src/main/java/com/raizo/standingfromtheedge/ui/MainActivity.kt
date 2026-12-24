@@ -237,7 +237,7 @@ class MainActivity : Activity() {
                 row.addView(Button(this).apply {
                     text = getString(R.string.perm_fix)
                     textSize = 12f
-                    textAllCaps = false
+                    isAllCaps = false
                     setTextColor(themeColor(R.attr.raizoSurface))
                     background = themeDrawable(R.attr.raizoButtonDrawable)
                     setOnClickListener {
@@ -368,7 +368,7 @@ class MainActivity : Activity() {
         Button(this).apply {
             text = symbol
             textSize = 12f
-            textAllCaps = false
+            isAllCaps = false
             minimumWidth = 40
             minimumHeight = 36
             setPadding(6, 0, 6, 0)
@@ -434,7 +434,7 @@ class MainActivity : Activity() {
                 row.addView(Button(this).apply {
                     text = preset.name
                     textSize = 11f
-                    textAllCaps = false
+                    isAllCaps = false
                     setTextColor(themeColor(R.attr.raizoSurface))
                     background = themeDrawable(R.attr.raizoButtonDrawable)
                     alpha = if (preset.id == store.settings.themePreset) 1f else 0.55f
@@ -589,7 +589,7 @@ class MainActivity : Activity() {
             modes.addView(Button(this).apply {
                 text = mode.replaceFirstChar { it.uppercase() }
                 textSize = 11.5f
-                textAllCaps = false
+                isAllCaps = false
                 setTextColor(themeColor(R.attr.raizoSurface))
                 background = themeDrawable(R.attr.raizoButtonDrawable)
                 setOnClickListener {

@@ -63,15 +63,15 @@ object ShizukuBridge {
             permissionResultListener = Shizuku.OnRequestPermissionResultListener { code, result ->
                 if (code == REQUEST_CODE) emit(status(context))
             }
-            runCatching { Shizuku.addRequestPermissionResultListener(permissionResultListener) }
+            runCatching { permissionResultListener?.let { Shizuku.addRequestPermissionResultListener(it) } }
         }
         if (binderDeadListener == null) {
             binderDeadListener = Shizuku.OnBinderDeadListener { emit(Status.DISCONNECTED) }
-            runCatching { Shizuku.addBinderDeadListener(binderDeadListener) }
+            runCatching { binderDeadListener?.let { Shizuku.addBinderDeadListener(it) } }
         }
         if (binderReceivedListener == null) {
             binderReceivedListener = Shizuku.OnBinderReceivedListener { emit(status(context)) }
-            runCatching { Shizuku.addBinderReceivedListenerSticky(binderReceivedListener) }
+            runCatching { binderReceivedListener?.let { Shizuku.addBinderReceivedListenerSticky(it) } }
         }
     }
 
