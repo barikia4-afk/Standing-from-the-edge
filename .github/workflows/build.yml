@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   build:
@@ -41,11 +40,3 @@ jobs:
           name: standing-from-the-edge-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-
-      - name: Report build log on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          ./gradlew :app:assembleDebug --no-daemon 2>&1 | grep -E "^e:|error:|FAILURE|What went wrong" | head -60 > report.txt || true
-          gh issue create --repo "${GITHUB_REPOSITORY}" --title "CI error" --body "$(cat report.txt)"
