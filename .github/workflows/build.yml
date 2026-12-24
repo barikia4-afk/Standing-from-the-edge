@@ -52,8 +52,12 @@ jobs:
           {
             echo "=== OUTPUT FILES ==="
             find app/build/outputs -maxdepth 5 -type f 2>/dev/null || true
-            echo "=== BUILD LOG ==="
-            tail -c 50000 build.log 2>/dev/null || true
+            echo "=== ERROR LINES ==="
+            grep -n -E "^e:|error:|FAILURE|What went wrong|Caused by|AAPT" build.log 2>/dev/null | head -60 || true
+            echo "=== FIRST 120 LINES ==="
+            head -n 120 build.log 2>/dev/null || true
+            echo "=== LAST 120 LINES ==="
+            tail -n 120 build.log 2>/dev/null || true
           } > ci-report.txt
           gh issue create --repo "${GITHUB_REPOSITORY}" \
             --title "CI build log for ${GITHUB_SHA}" \
