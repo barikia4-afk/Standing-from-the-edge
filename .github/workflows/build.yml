@@ -33,7 +33,9 @@ jobs:
             --install "platforms;android-36" "build-tools;35.0.0" "platform-tools"
 
       - name: Build installable debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
