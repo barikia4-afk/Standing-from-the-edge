@@ -61,8 +61,8 @@ class PieMenuView(
 
             if (palette.dotted) {
                 val mid = Math.toRadians((start + sweep / 2f).toDouble())
-                for (r in 0.45f..0.9f step 0.15f) {
-                    val rr = radiusPx * r
+                for (i in 0..3) {
+                    val rr = radiusPx * (0.45f + i * 0.15f)
                     val dx = cos(mid).toFloat() * rr
                     val dy = sin(mid).toFloat() * rr
                     dot.color = withAlpha(palette.pieStroke, 80)
@@ -80,8 +80,8 @@ class PieMenuView(
             val ly = centerY + sin(midAngle).toFloat() * labelR
             label.color = if (highlighted) palette.accent else palette.text
             label.textSize = (if (highlighted) 12.5f else 11.5f) * density
-            label.text = Actions.shortLabel(slices[i])
-            canvas.drawText(label.text.toString(), lx, ly + 4f * density, label)
+            val labelText = Actions.shortLabel(slices[i])
+            canvas.drawText(labelText, lx, ly + 4f * density, label)
         }
 
         fill.alpha = 255

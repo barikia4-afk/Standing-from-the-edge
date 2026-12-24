@@ -89,7 +89,7 @@ class HandleView(
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        val controller = OverlayController.get()
+        val controller = OverlayController
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 pressed = true
@@ -137,7 +137,7 @@ class HandleView(
     }
 
     private fun configureAlphaFromSettings() {
-        val cfg = OverlayController.get().currentSettings()?.handles?.get(side.name.lowercase())
+        val cfg = OverlayController.currentSettings()?.handles?.get(side.name.lowercase())
         alpha = ((cfg?.visibilityPct ?: 100) / 100f).coerceIn(0.15f, 1f)
     }
 
