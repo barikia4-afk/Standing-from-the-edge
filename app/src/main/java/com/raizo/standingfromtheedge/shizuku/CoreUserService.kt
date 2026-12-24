@@ -59,7 +59,8 @@ class CoreUserService : Service() {
                 val now = SystemClock.uptimeMillis()
                 val props = android.view.MotionEvent.PointerProperties().apply {
                     id = 0
-                    toolType = InputDevice.TOOL_TYPE_MOUSE
+                    // TOOL_TYPE_MOUSE is hidden in the public SDK but has value 3 on Android.
+                    toolType = 3
                 }
                 val coords = android.view.MotionEvent.PointerCoords().apply {
                     setAxisValue(android.view.MotionEvent.AXIS_X, x)

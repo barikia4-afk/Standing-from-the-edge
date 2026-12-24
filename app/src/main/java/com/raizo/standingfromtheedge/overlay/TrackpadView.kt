@@ -78,9 +78,8 @@ class TrackpadView(
 
         label.color = palette.text
         label.textSize = 11f * density
-        label.text = "TRACKPAD - MOVE"
-        if (scrollMode) label.text = "TRACKPAD - SCROLL"
-        canvas.drawText(label.text.toString(), 18f * density, 29f * density, label)
+        val title = if (scrollMode) "TRACKPAD - SCROLL" else "TRACKPAD - MOVE"
+        canvas.drawText(title, 18f * density, 29f * density, label)
 
         fill.alpha = 255
         fill.color = if (scrollMode) palette.accent else palette.pieFill
@@ -90,8 +89,8 @@ class TrackpadView(
         canvas.drawRoundRect(modeChip, 8f * density, 8f * density, stroke)
         label.color = if (scrollMode) Color.WHITE else palette.text
         label.textSize = 10f * density
-        label.text = if (scrollMode) "SCROLL" else "SCROLL OFF"
-        canvas.drawText(label.text.toString(), modeChip.centerX(), modeChip.centerY() + 3.5f * density, label)
+        val chipTitle = if (scrollMode) "SCROLL" else "SCROLL OFF"
+        canvas.drawText(chipTitle, modeChip.centerX(), modeChip.centerY() + 3.5f * density, label)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
