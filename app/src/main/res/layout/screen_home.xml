@@ -60,6 +60,29 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:orientation="vertical" />
+
+            <!-- Direct jump to Android's Accessibility settings with a live
+                 On/Off state for the service this app needs. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/a11yState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/raizoText"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/openA11y"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="10dp"
+                    android:text="@string/a11y_open" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout

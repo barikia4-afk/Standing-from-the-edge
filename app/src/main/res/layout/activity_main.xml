@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/raizoBackground"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <LinearLayout
@@ -38,13 +39,21 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <Switch
-            android:id="@+id/masterSwitch"
+        <!-- Explicit label: the Switch widget does not draw android:text, so
+             the master control used to appear empty at the top of the screen. -->
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:singleLine="true"
             android:text="@string/master_toggle"
             android:textColor="?attr/raizoText"
             android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/masterSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <View

@@ -38,32 +38,44 @@
             </LinearLayout>
 
             <TextView style="@style/CardTitle" android:layout_marginTop="12dp" android:text="@string/slices_context" />
-            <LinearLayout
+            <!-- Horizontal scroll keeps "Chosen apps" on one line instead of
+                 letting four buttons squeeze the last label vertical. -->
+            <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:orientation="horizontal">
+                android:scrollbars="none">
 
-                <Button
-                    android:id="@+id/ctxDefault"
-                    style="@style/SmallButton"
-                    android:text="@string/context_default" />
-                <Button
-                    android:id="@+id/ctxLandscape"
-                    style="@style/SmallButton"
-                    android:layout_marginLeft="4dp"
-                    android:text="@string/context_landscape" />
-                <Button
-                    android:id="@+id/ctxKeyboard"
-                    style="@style/SmallButton"
-                    android:layout_marginLeft="4dp"
-                    android:text="@string/context_keyboard" />
-                <Button
-                    android:id="@+id/ctxApps"
-                    style="@style/SmallButton"
-                    android:layout_marginLeft="4dp"
-                    android:text="@string/context_apps" />
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/ctxDefault"
+                        style="@style/SmallButton"
+                        android:singleLine="true"
+                        android:text="@string/context_default" />
+                    <Button
+                        android:id="@+id/ctxLandscape"
+                        style="@style/SmallButton"
+                        android:layout_marginLeft="4dp"
+                        android:singleLine="true"
+                        android:text="@string/context_landscape" />
+                    <Button
+                        android:id="@+id/ctxKeyboard"
+                        style="@style/SmallButton"
+                        android:layout_marginLeft="4dp"
+                        android:singleLine="true"
+                        android:text="@string/context_keyboard" />
+                    <Button
+                        android:id="@+id/ctxApps"
+                        style="@style/SmallButton"
+                        android:layout_marginLeft="4dp"
+                        android:singleLine="true"
+                        android:text="@string/context_apps" />
+                </LinearLayout>
+            </HorizontalScrollView>
         </LinearLayout>
 
         <LinearLayout

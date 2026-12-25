@@ -43,6 +43,9 @@
     <string name="perm_fix">Fix</string>
     <string name="perm_ok">Granted</string>
     <string name="perm_off">Not granted</string>
+    <string name="a11y_open">Accessibility settings</string>
+    <string name="a11y_on">On</string>
+    <string name="a11y_off">Off</string>
 
     <string name="restricted_title">Sideloaded apps: restricted settings</string>
     <string name="restricted_desc">On Android 13 and newer, sideloaded apps start with Accessibility blocked. Open Settings, Apps, Standing from the edge, tap the three-dot menu and choose Allow restricted settings. Then enable the Accessibility service above.</string>
@@ -115,6 +118,7 @@
     <string name="remove">Remove</string>
     <string name="color_picker_title">Choose color</string>
     <string name="pick_app">Pick an app</string>
+    <string name="pick_app_search">Search apps</string>
     <string name="no_apps_found">No launchable apps found</string>
 
     <string name="ai_preview_title">Preview before sending</string>

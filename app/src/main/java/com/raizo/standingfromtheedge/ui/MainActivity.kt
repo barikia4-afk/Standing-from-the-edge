@@ -12,7 +12,9 @@ import android.graphics.RectF
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.InputType
+import android.text.TextUtils
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -242,11 +244,20 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.openAppDetails).setOnClickListener {
             runCatching { startActivity(permissions.appDetailsIntent()) }
         }
+        findViewById<Button>(R.id.openA11y).setOnClickListener {
+            runCatching { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                .onFailure { toast("Could not open Android settings") }
+        }
         findViewById<Button>(R.id.testButton).setOnClickListener { runSelfTest() }
     }
 
     private fun refreshHome() {
         refreshShizuku()
+        val a11yOn = permissions.accessibilityGranted()
+        findViewById<TextView>(R.id.a11yState)?.apply {
+            text = getString(if (a11yOn) R.string.a11y_on else R.string.a11y_off)
+            setTextColor(themeColor(if (a11yOn) R.attr.raizoAccent else R.attr.raizoMuted))
+        }
         val list = findViewById<LinearLayout>(R.id.permissionList)
         list.removeAllViews()
         for (item in permissions.items()) {
@@ -384,6 +395,8 @@ class MainActivity : Activity() {
             row.addView(TextView(this).apply {
                 text = "${index + 1}. ${Actions.label(id)}"
                 textSize = 13.5f
+                isSingleLine = true
+                ellipsize = TextUtils.TruncateAt.END
                 setTextColor(themeColor(R.attr.raizoText))
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
 
@@ -412,11 +425,11 @@ class MainActivity : Activity() {
     private fun smallArrow(symbol: String, click: () -> Unit): Button =
         Button(this).apply {
             text = symbol
-            textSize = 12f
+            textSize = 10.5f
             isAllCaps = false
-            minimumWidth = 40
-            minimumHeight = 36
-            setPadding(6, 0, 6, 0)
+            minimumWidth = 30
+            minimumHeight = 28
+            setPadding(4, 0, 4, 0)
             setTextColor(themeColor(R.attr.raizoSurface))
             background = themeDrawable(R.attr.raizoButtonDrawable)
             setOnClickListener { click() }
