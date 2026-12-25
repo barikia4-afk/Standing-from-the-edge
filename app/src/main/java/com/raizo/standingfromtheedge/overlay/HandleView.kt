@@ -31,6 +31,11 @@ class HandleView(
     private var downY = 0f
     private var pieOpenedByThisTouch = false
 
+    // Opens the pie after a short hold so a quick tap never flashes the menu.
+    private val openRunnable = Runnable {
+        pieOpenedByThisTouch = OverlayController.openPie(side, downY)
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val inset = 8f * density
@@ -72,8 +77,7 @@ class HandleView(
             stripW, stripH, LayoutParams.TYPE_APPLICATION_OVERLAY,
             LayoutParams.FLAG_NOT_FOCUSABLE or
                 LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+                LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             android.graphics.PixelFormat.TRANSLUCENT
         ).apply {
             gravity = android.view.Gravity.TOP or android.view.Gravity.START
@@ -98,38 +102,47 @@ class HandleView(
                 pieOpenedByThisTouch = false
                 alpha = 1f
                 invalidate()
-                // A touch on the handle opens the pie on this side immediately.
-                pieOpenedByThisTouch = controller.openPie(side, event.rawY)
+                // Menu opens on a short hold at the finger height, or right away
+                // when the finger swipes inward before the hold delay ends.
+                postDelayed(openRunnable, HOLD_OPEN_MS)
                 return true
             }
             MotionEvent.ACTION_MOVE -> {
-                // A swipe that starts on the handle also keeps its own side open
-                // and updates the highlight under the finger.
-                val dx = event.rawX - downX
-                if (kotlin.math.abs(dx) > 8f * density && !pieOpenedByThisTouch) {
-                    pieOpenedByThisTouch = controller.openPie(side, event.rawY)
+                if (!pieOpenedByThisTouch) {
+                    // Track the finger so a hold opens at the current height.
+                    downY = event.rawY
+                    val dx = event.rawX - downX
+                    if (kotlin.math.abs(dx) > 8f * density) {
+                        removeCallbacks(openRunnable)
+                        pieOpenedByThisTouch = controller.openPie(side, event.rawY)
+                    }
                 }
-                controller.onPiePointerMove(event.rawX, event.rawY)
+                if (pieOpenedByThisTouch) {
+                    controller.onPiePointerMove(event.rawX, event.rawY)
+                }
                 return true
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+            MotionEvent.ACTION_UP -> {
+                removeCallbacks(openRunnable)
                 pressed = false
-                params?.let { configureAlphaFromSettings() }
+                configureAlphaFromSettings()
                 invalidate()
-                controller.onPiePointerUp(event.rawX, event.rawY)
+                if (pieOpenedByThisTouch) {
+                    controller.onPiePointerUp(event.rawX, event.rawY)
+                }
+                pieOpenedByThisTouch = false
                 return true
             }
-            MotionEvent.ACTION_OUTSIDE -> {
-                // Touches just outside the small handle strip still open the pie
-                // for that side when they land in the same edge zone.
-                val nearEdge = if (side == SettingsStore.Side.LEFT) {
-                    event.rawX < 70f * density
-                } else {
-                    event.rawX > resources.displayMetrics.widthPixels - 70f * density
+            MotionEvent.ACTION_CANCEL -> {
+                // A system cancel must never count as a selection: close only.
+                removeCallbacks(openRunnable)
+                pressed = false
+                configureAlphaFromSettings()
+                invalidate()
+                if (pieOpenedByThisTouch) {
+                    controller.onPiePointerCancel(event.rawX, event.rawY)
                 }
-                if (nearEdge) {
-                    controller.openPie(side, event.rawY)
-                }
+                pieOpenedByThisTouch = false
                 return true
             }
         }
@@ -149,5 +162,10 @@ class HandleView(
             configureAlphaFromSettings()
         }
         invalidate()
+    }
+
+    companion object {
+        // Milliseconds the finger must rest on the handle before the pie opens.
+        private const val HOLD_OPEN_MS = 150L
     }
 }

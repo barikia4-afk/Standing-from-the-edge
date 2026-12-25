@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
@@ -32,6 +33,7 @@ object OverlayController {
     private var activePieContext: SettingsStore.ContextKey? = null
     private var started = false
     private var paused = false
+    private var pendingRebuild = false
 
     private val settingsListener: () -> Unit = { onSettingsChanged() }
     private val contextListener: () -> Unit = { onContextChanged() }
@@ -197,6 +199,10 @@ object OverlayController {
             activePieSide = side
             activePieContext = ctx
             handles[side]?.highlight(true)
+            // One short vibration confirms the menu opened under the finger.
+            if (settings.haptics) {
+                runCatching { menu.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
+            }
             mainHandler.removeCallbacks(timeoutRunnable)
             mainHandler.postDelayed(timeoutRunnable, settings.menuTimeoutSeconds * 1000L)
             true
@@ -209,6 +215,10 @@ object OverlayController {
     /** Forwards handle-owned pointer moves to the active pie so highlight tracks the finger. */
     fun onPiePointerMove(rawX: Float, rawY: Float) {
         val pie = activePie ?: return
+        // Keep a slow swipe alive: every move restarts the timeout so the menu
+        // never closes early while the finger is still deciding.
+        mainHandler.removeCallbacks(timeoutRunnable)
+        mainHandler.postDelayed(timeoutRunnable, SettingsStore.get().settings.menuTimeoutSeconds * 1000L)
         val ev = MotionEvent.obtain(
             android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
             MotionEvent.ACTION_MOVE, rawX, rawY, 0
@@ -219,14 +229,30 @@ object OverlayController {
 
     /** Retracts the menu on release and forwards the final touch for slice selection. */
     fun onPiePointerUp(rawX: Float, rawY: Float) {
-        val pie = activePie ?: return
-        val ev = MotionEvent.obtain(
-            android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
-            MotionEvent.ACTION_UP, rawX, rawY, 0
-        )
-        runCatching { pie.dispatchTouchEvent(ev) }
-        ev.recycle()
+        activePie?.let { pie ->
+            val ev = MotionEvent.obtain(
+                android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
+                MotionEvent.ACTION_UP, rawX, rawY, 0
+            )
+            runCatching { pie.dispatchTouchEvent(ev) }
+            ev.recycle()
+        }
         closePie()
+        applyPendingRebuild()
+    }
+
+    /** Closes the menu on a system cancel without ever selecting a slice. */
+    fun onPiePointerCancel(rawX: Float, rawY: Float) {
+        activePie?.let { pie ->
+            val ev = MotionEvent.obtain(
+                android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(),
+                MotionEvent.ACTION_CANCEL, rawX, rawY, 0
+            )
+            runCatching { pie.dispatchTouchEvent(ev) }
+            ev.recycle()
+        }
+        closePie()
+        applyPendingRebuild()
     }
 
     fun closePie() {
@@ -240,14 +266,31 @@ object OverlayController {
     }
 
     private fun onSettingsChanged() {
+        // Never rebuild or close while a finger owns the open menu: that would
+        // cancel the touch and make the menu flicker or vanish mid-swipe.
+        if (activePie != null) {
+            pendingRebuild = true
+            return
+        }
         rebuildHandles()
         closePie()
         CursorControllerHost.onSettingsChanged()
     }
 
     private fun onContextChanged() {
-        if (activePie != null) closePie()
+        if (activePie != null) {
+            pendingRebuild = true
+            return
+        }
         rebuildHandles()
+    }
+
+    /** Applies a settings or context rebuild that arrived during an active gesture. */
+    private fun applyPendingRebuild() {
+        if (!pendingRebuild) return
+        pendingRebuild = false
+        rebuildHandles()
+        CursorControllerHost.onSettingsChanged()
     }
 
     private fun safeRemove(view: View) {
