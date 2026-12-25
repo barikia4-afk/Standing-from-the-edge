@@ -38,8 +38,14 @@ class HandleView(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val inset = 8f * density
-        val rect = RectF(inset, inset, width - inset, height - inset)
+        // Flush against the screen edge on the owning side so the glow never
+        // pushes the shape inward; the inner side keeps its glow headroom.
+        val vInset = 8f * density
+        val rect = if (side == SettingsStore.Side.LEFT) {
+            RectF(0f, vInset, width - vInset, height - vInset)
+        } else {
+            RectF(vInset, vInset, width.toFloat(), height - vInset)
+        }
         HandleArt.draw(canvas, style, rect, accentColor, palette.accent)
     }
 
@@ -67,8 +73,12 @@ class HandleView(
         val availableH = (screenH - keyboardInsetPx).coerceAtLeast(stripH)
         val centerY = availableH * config.verticalPosPct / 100f
         val top = (centerY - stripH / 2f).toInt().coerceIn(0, (availableH - stripH).coerceAtLeast(0))
-        val insetPx = (config.edgeInsetDp * density).toInt()
-        val left = if (side == SettingsStore.Side.LEFT) insetPx else screenW - insetPx - stripW
+        // Flush at x = 0 on both sides: the window hugs its own screen edge.
+        val left = if (side == SettingsStore.Side.LEFT) 0 else screenW - stripW
+
+        // Exclude only the handle strip from the system back gesture so
+        // swipe-back keeps working along the rest of the edge.
+        systemGestureExclusionRects = listOf(android.graphics.Rect(0, 0, stripW, stripH))
 
         alpha = (config.visibilityPct / 100f).coerceIn(0.15f, 1f)
         invalidate()

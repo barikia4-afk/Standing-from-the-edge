@@ -86,7 +86,7 @@
     <string name="handle_visibility">Visibility</string>
     <string name="handle_edge_inset">Distance from screen edge</string>
     <string name="handle_above_keyboard">Stay above keyboard</string>
-    <string name="handle_gesture_note">Android reserves the physical screen edge for the system back gesture. Keep the handle inset so swipe-back keeps working; the touch strip is limited to 200 dp along the edge to respect Android\'s exclusion limit.</string>
+    <string name="handle_gesture_note">The handle sits flush against the screen edge on both sides. Only the handle strip is excluded from Android\'s back gesture, so swipe-back keeps working along the rest of the edge (Android caps the exclusion at about 200 dp).</string>
 
     <string name="settings_timeout">Menu timeout</string>
     <string name="settings_haptics">Haptic feedback</string>
