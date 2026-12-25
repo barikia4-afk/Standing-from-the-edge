@@ -36,6 +36,7 @@ import com.raizo.standingfromtheedge.settings.ThemeResources
 import com.raizo.standingfromtheedge.accessibility.EdgeAccessibilityService
 import com.raizo.standingfromtheedge.overlay.EdgeOverlayService
 import com.raizo.standingfromtheedge.overlay.FeatureHooks
+import com.raizo.standingfromtheedge.overlay.HandleView
 import com.raizo.standingfromtheedge.overlay.OverlayController
 import com.raizo.standingfromtheedge.shizuku.ShizukuBridge
 
@@ -585,6 +586,7 @@ class MainActivity : Activity() {
                     orientation = LinearLayout.VERTICAL
                     gravity = android.view.Gravity.CENTER
                     setPadding(2, 4, 2, 4)
+                    tag = style
                     setOnClickListener {
                         store.handleConfig(handleSide).style = style
                         store.save()
@@ -625,6 +627,51 @@ class MainActivity : Activity() {
         bindSwitch(R.id.aboveKeyboard) { checked ->
             store.handleConfig(handleSide).stayAboveKeyboard = checked; store.save()
         }
+
+        val colorModes = mapOf(
+            R.id.colorTheme to "theme",
+            R.id.colorAccent to "accent",
+            R.id.colorContrast to "contrast",
+            R.id.colorCustom to "custom"
+        )
+        colorModes.forEach { (id, mode) ->
+            findViewById<Button>(id).setOnClickListener {
+                store.handleConfig(handleSide).colorMode = mode
+                store.save()
+                refreshHandle()
+            }
+        }
+        findViewById<Button>(R.id.colorPick).setOnClickListener { pickHandleColor() }
+
+        findViewById<View>(R.id.barSideLeft).setOnClickListener {
+            handleSide = SettingsStore.Side.LEFT; refreshHandle()
+        }
+        findViewById<View>(R.id.barSideRight).setOnClickListener {
+            handleSide = SettingsStore.Side.RIGHT; refreshHandle()
+        }
+        findViewById<View>(R.id.barPrevStyle).setOnClickListener { cycleHandleStyle(-1) }
+        findViewById<View>(R.id.barNextStyle).setOnClickListener { cycleHandleStyle(1) }
+        findViewById<View>(R.id.barColor).setOnClickListener { pickHandleColor() }
+    }
+
+    /** Opens the color picker and stores the result as the custom color mode. */
+    private fun pickHandleColor() {
+        val cfg = store.handleConfig(handleSide)
+        showColorPicker(cfg.customColor) { color ->
+            cfg.customColor = color
+            cfg.colorMode = "custom"
+            store.save()
+            refreshHandle()
+        }
+    }
+
+    /** Steps through the eight styles in order for the floating bar arrows. */
+    private fun cycleHandleStyle(step: Int) {
+        val cfg = store.handleConfig(handleSide)
+        val current = HandleArt.STYLES.indexOf(cfg.style).let { if (it < 0) 0 else it }
+        cfg.style = HandleArt.STYLES[(current + step + HandleArt.STYLES.size) % HandleArt.STYLES.size]
+        store.save()
+        refreshHandle()
     }
 
     private fun refreshHandle() {
@@ -638,6 +685,36 @@ class MainActivity : Activity() {
         findViewById<SeekBar>(R.id.visibilitySeek).progress = h.visibilityPct - 15
         findViewById<SeekBar>(R.id.insetSeek).progress = h.edgeInsetDp - 12
         findViewById<Switch>(R.id.aboveKeyboard).isChecked = h.stayAboveKeyboard
+
+        // Color mode buttons show which mode is active.
+        val colorModes = mapOf(
+            R.id.colorTheme to "theme",
+            R.id.colorAccent to "accent",
+            R.id.colorContrast to "contrast",
+            R.id.colorCustom to "custom"
+        )
+        colorModes.forEach { (id, mode) ->
+            findViewById<Button>(id).alpha = if (h.colorMode == mode) 1f else 0.55f
+        }
+        val palette = ThemePalette.byId(store.settings.themePreset)
+        findViewById<View>(R.id.colorSwatch)
+            .setBackgroundColor(HandleView.resolveColors(h, palette).first)
+
+        // Style grid cells highlight the selected shape.
+        val grid = findViewById<LinearLayout>(R.id.handleStyleGrid)
+        for (rowIndex in 0 until grid.childCount) {
+            val row = grid.getChildAt(rowIndex) as? LinearLayout ?: continue
+            for (cellIndex in 0 until row.childCount) {
+                val cell = row.getChildAt(cellIndex) as? LinearLayout ?: continue
+                cell.alpha = if (cell.tag == h.style) 1f else 0.55f
+            }
+        }
+
+        // Floating bar side icons show which side is being edited.
+        findViewById<View>(R.id.barSideLeft).alpha =
+            if (handleSide == SettingsStore.Side.LEFT) 1f else 0.55f
+        findViewById<View>(R.id.barSideRight).alpha =
+            if (handleSide == SettingsStore.Side.RIGHT) 1f else 0.55f
     }
 
     // ------------------------------------------------------------- Settings

@@ -29,7 +29,9 @@ class SettingsStore private constructor(context: Context) {
         var verticalPosPct: Int = 50,
         var visibilityPct: Int = 100,
         var stayAboveKeyboard: Boolean = true,
-        var edgeInsetDp: Int = 24
+        var edgeInsetDp: Int = 24,
+        var colorMode: String = "theme",
+        var customColor: Int = 0xFF5D4033.toInt()
     )
 
     data class PieConfig(
@@ -112,11 +114,14 @@ class SettingsStore private constructor(context: Context) {
         if (settings.syncHandleSizes) {
             val other = if (side == Side.LEFT) Side.RIGHT else Side.LEFT
             val copy = handleConfig(other).copy(
+                style = config.style,
                 lengthDp = config.lengthDp,
                 thicknessDp = config.thicknessDp,
                 verticalPosPct = config.verticalPosPct,
                 visibilityPct = config.visibilityPct,
-                edgeInsetDp = config.edgeInsetDp
+                edgeInsetDp = config.edgeInsetDp,
+                colorMode = config.colorMode,
+                customColor = config.customColor
             )
             settings.handles[other.name.lowercase()] = copy
         }
@@ -210,6 +215,8 @@ class SettingsStore private constructor(context: Context) {
                     put("visibilityPct", h.visibilityPct)
                     put("stayAboveKeyboard", h.stayAboveKeyboard)
                     put("edgeInsetDp", h.edgeInsetDp)
+                    put("colorMode", h.colorMode)
+                    put("customColor", h.customColor)
                 })
             }
             put("handles", handles)
@@ -267,7 +274,9 @@ class SettingsStore private constructor(context: Context) {
                     verticalPosPct = h.optInt("verticalPosPct", 50).coerceIn(8, 92),
                     visibilityPct = h.optInt("visibilityPct", 100).coerceIn(15, 100),
                     stayAboveKeyboard = h.optBoolean("stayAboveKeyboard", true),
-                    edgeInsetDp = h.optInt("edgeInsetDp", 24).coerceIn(12, 120)
+                    edgeInsetDp = h.optInt("edgeInsetDp", 24).coerceIn(12, 120),
+                    colorMode = h.optString("colorMode", "theme"),
+                    customColor = h.optInt("customColor", 0xFF5D4033.toInt())
                 )
             }
         }

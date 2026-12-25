@@ -2,6 +2,7 @@ package com.raizo.standingfromtheedge.overlay
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.RectF
 import android.os.Build
 import android.view.MotionEvent
@@ -24,6 +25,7 @@ class HandleView(
     private val density = resources.displayMetrics.density
     private var params: LayoutParams? = null
     private var palette: ThemePalette = ThemePalette.PRESETS.first()
+    private var baseColor = 0xFF5D4033.toInt()
     private var accentColor = 0xFF5D4033.toInt()
     private var style = "pill"
     private var pressed = false
@@ -46,7 +48,7 @@ class HandleView(
         } else {
             RectF(vInset, vInset, width.toFloat(), height - vInset)
         }
-        HandleArt.draw(canvas, style, rect, accentColor, palette.accent)
+        HandleArt.draw(canvas, style, rect, baseColor, accentColor)
     }
 
     /** Applies settings and builds the WindowManager layout params for this side. */
@@ -59,7 +61,9 @@ class HandleView(
     ): LayoutParams {
         this.palette = palette
         this.style = if (HandleArt.STYLES.contains(config.style)) config.style else "pill"
-        this.accentColor = palette.accent
+        val (base, accent) = resolveColors(config, palette)
+        this.baseColor = base
+        this.accentColor = accent
 
         // Android limits per-edge gesture exclusion to about 200 dp. Cap the
         // touch strip height so swipe-back along the edge remains available.
@@ -177,5 +181,25 @@ class HandleView(
     companion object {
         // Milliseconds the finger must rest on the handle before the pie opens.
         private const val HOLD_OPEN_MS = 150L
+
+        /**
+         * Resolves the (base, accent) color pair for the selected color mode:
+         * Theme follows the palette, Accent is the flat accent color, Contrast
+         * uses the palette text color, and Custom uses the picked color. The
+         * accent partner is always chosen for readable contrast against base.
+         */
+        fun resolveColors(config: SettingsStore.HandleConfig, palette: ThemePalette): Pair<Int, Int> =
+            when (config.colorMode) {
+                "accent" -> palette.accent to palette.accent
+                "contrast" -> palette.text to contrastAgainst(palette.text)
+                "custom" -> config.customColor to contrastAgainst(config.customColor)
+                else -> palette.accent to palette.border
+            }
+
+        private fun contrastAgainst(color: Int): Int {
+            val luminance = 0.299f * Color.red(color) + 0.587f * Color.green(color) +
+                0.114f * Color.blue(color)
+            return if (luminance > 127.5f) 0xFF101010.toInt() else 0xFFFFFFFF.toInt()
+        }
     }
 }
