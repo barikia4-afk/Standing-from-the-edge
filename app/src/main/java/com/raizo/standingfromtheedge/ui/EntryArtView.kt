@@ -38,10 +38,11 @@ class EntryArtView @JvmOverloads constructor(
         val cy = h / 2f
         val span = maxOf(w, h).toFloat()
 
+        // Plain radial (center + radius) with int colors: the same look, but the
+        // constructor exists on every Android version, so this can never crash.
         bgPaint.shader = RadialGradient(
-            cx, cy * 0.85f, span * 0.05f,
-            cx, cy, span * 0.75f,
-            longArrayOf(0xFF25272BL, 0xFF141517L, 0xFF0C0C0EL),
+            cx, cy * 0.85f, span * 0.75f,
+            intArrayOf(0xFF25272BL.toInt(), 0xFF141517L.toInt(), 0xFF0C0C0EL.toInt()),
             floatArrayOf(0f, 0.55f, 1f),
             Shader.TileMode.CLAMP
         )
@@ -50,7 +51,10 @@ class EntryArtView @JvmOverloads constructor(
         // Sweep gradient across the arc gives the brushed titanium highlight.
         ringPaint.shader = SweepGradient(
             cx, cy,
-            longArrayOf(0xFF2A2B2FL, 0xFF7C8086L, 0xFFC8CCD0L, 0xFF5A5D63L, 0xFF232428L, 0xFF8C9197L, 0xFF2A2B2FL),
+            intArrayOf(
+                0xFF2A2B2FL.toInt(), 0xFF7C8086L.toInt(), 0xFFC8CCD0L.toInt(), 0xFF5A5D63L.toInt(),
+                0xFF232428L.toInt(), 0xFF8C9197L.toInt(), 0xFF2A2B2FL.toInt()
+            ),
             floatArrayOf(0f, 0.16f, 0.32f, 0.48f, 0.66f, 0.82f, 1f)
         )
         ringPaint.strokeWidth = minOf(w, h) * 0.035f
@@ -80,7 +84,7 @@ class EntryArtView @JvmOverloads constructor(
 
         glassPaint.shader = LinearGradient(
             left, top, left + sheetW, top + sheetH,
-            longArrayOf(0x14FFFFFFL, 0x05E6EBF0L, 0x22FFFFFFL, 0x03FFFFFFL),
+            intArrayOf(0x14FFFFFF, 0x05E6EBF0, 0x22FFFFFF, 0x03FFFFFF),
             floatArrayOf(0f, 0.35f, 0.72f, 1f),
             Shader.TileMode.CLAMP
         )

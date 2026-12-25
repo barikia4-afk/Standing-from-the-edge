@@ -55,7 +55,7 @@ object HandleArt {
         val top = cy - h / 2f
         val r = w / 2f
         fillPaint.shader = LinearGradient(left, top, left + w, top + h,
-            longArrayOf(accent.toLong(), base.toLong(), darken(base, 0.72f).toLong()), floatArrayOf(0f, 0.45f, 1f),
+            intArrayOf(accent, base, darken(base, 0.72f)), floatArrayOf(0f, 0.45f, 1f),
             Shader.TileMode.CLAMP)
         fillPaint.style = Paint.Style.FILL
         canvas.drawRoundRect(RectF(left, top, left + w, top + h), r, r, fillPaint)
@@ -87,12 +87,12 @@ object HandleArt {
         canvas: Canvas, cx: Float, cy: Float, h: Float, w: Float, base: Int, accent: Int
     ) {
         val haloR = maxOf(w * 0.75f, h * 0.18f)
-        fillPaint.shader = RadialGradient(cx, cy, 0f, cx, cy, haloR,
-            longArrayOf(withAlpha(accent, 150).toLong(), withAlpha(base, 65).toLong(), Color.TRANSPARENT.toLong()),
+        fillPaint.shader = RadialGradient(cx, cy, haloR,
+            intArrayOf(withAlpha(accent, 150), withAlpha(base, 65), Color.TRANSPARENT),
             floatArrayOf(0f, 0.42f, 1f), Shader.TileMode.CLAMP)
         canvas.drawCircle(cx, cy, haloR, fillPaint)
         fillPaint.shader = LinearGradient(cx, cy - h / 2f, cx, cy + h / 2f,
-            longArrayOf(withAlpha(accent, 240).toLong(), base.toLong(), withAlpha(accent, 220).toLong()),
+            intArrayOf(withAlpha(accent, 240), base, withAlpha(accent, 220)),
             floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
         canvas.drawRoundRect(
             RectF(cx - w * 0.12f, cy - h * 0.42f, cx + w * 0.12f, cy + h * 0.42f),
@@ -108,8 +108,8 @@ object HandleArt {
         val span = h - r * 2f
         for (i in 0 until count) {
             val by = cy - span / 2f + span * i / (count - 1)
-            fillPaint.shader = RadialGradient(cx - r * 0.3f, by - r * 0.3f, 0f, cx, by, r,
-                longArrayOf(accent.toLong(), base.toLong(), darken(base, 0.65f).toLong()), floatArrayOf(0f, 0.55f, 1f),
+            fillPaint.shader = RadialGradient(cx - r * 0.3f, by - r * 0.3f, r,
+                intArrayOf(accent, base, darken(base, 0.65f)), floatArrayOf(0f, 0.55f, 1f),
                 Shader.TileMode.CLAMP)
             canvas.drawCircle(cx, by, r, fillPaint)
             strokePaint.color = withAlpha(accent, 90)
@@ -129,7 +129,7 @@ object HandleArt {
         path.quadTo(cx + r * 1.45f, cy + h * 0.08f, cx, cy + h / 2f)
         path.close()
         fillPaint.shader = LinearGradient(cx - r, cy - h / 2f, cx + r, cy + h / 2f,
-            longArrayOf(accent.toLong(), base.toLong(), darken(base, 0.6f).toLong()), floatArrayOf(0f, 0.45f, 1f),
+            intArrayOf(accent, base, darken(base, 0.6f)), floatArrayOf(0f, 0.45f, 1f),
             Shader.TileMode.CLAMP)
         canvas.drawPath(path, fillPaint)
         strokePaint.color = withAlpha(accent, 130)
@@ -147,7 +147,7 @@ object HandleArt {
         path.addArc(RectF(cx - r * 0.25f, cy - r, cx + r * 1.75f, cy + r), 100f, -160f)
         path.close()
         fillPaint.shader = LinearGradient(cx - r, cy - r, cx + r, cy + r,
-            longArrayOf(accent.toLong(), base.toLong()), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
+            intArrayOf(accent, base), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
         canvas.drawPath(path, fillPaint)
         strokePaint.color = withAlpha(accent, 150)
         strokePaint.strokeWidth = 1f
@@ -187,7 +187,7 @@ object HandleArt {
         val halfW = w * 0.36f
         val top = cy - h / 2f
         val band = LinearGradient(cx - halfW, top, cx + halfW, top + h,
-            longArrayOf(accent.toLong(), base.toLong(), lighten(accent, 0.35f).toLong(), base.toLong(), darken(base, 0.7f).toLong()),
+            intArrayOf(accent, base, lighten(accent, 0.35f), base, darken(base, 0.7f)),
             floatArrayOf(0f, 0.24f, 0.5f, 0.75f, 1f), Shader.TileMode.CLAMP)
         fillPaint.shader = band
         canvas.drawRoundRect(
