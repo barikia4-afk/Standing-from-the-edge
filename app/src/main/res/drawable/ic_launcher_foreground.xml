@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- An edge arc with a central dot, echoing the entry ring. -->
+    <path
+        android:pathData="M 84,20 A 40,40 0 0,0 84,88"
+        android:strokeColor="#EADBC8"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M 24,20 A 40,40 0 0,1 24,88"
+        android:strokeColor="#C9B49E"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M 54,47 m -7,0 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0"
+        android:fillColor="#EADBC8" />
+</vector>

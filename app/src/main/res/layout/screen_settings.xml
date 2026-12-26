@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/settings_timeout" />
+            <SeekBar
+                android:id="@+id/timeoutSeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="18"
+                android:progress="3" />
+            <Switch
+                android:id="@+id/hapticsSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/settings_haptics"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/settings_cursor" />
+            <Switch
+                android:id="@+id/trackpadSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/settings_trackpad"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+            <TextView style="@style/CardTitle" android:layout_marginTop="8dp" android:text="@string/settings_cursor_speed" />
+            <SeekBar
+                android:id="@+id/cursorSpeedSeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="27"
+                android:progress="7" />
+            <Switch
+                android:id="@+id/invertX"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_invert_x"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+            <Switch
+                android:id="@+id/invertY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_invert_y"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+            <TextView style="@style/CardTitle" android:layout_marginTop="8dp" android:text="@string/settings_cursor_hide" />
+            <SeekBar
+                android:id="@+id/cursorHideSeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="29"
+                android:progress="3" />
+            <Switch
+                android:id="@+id/realMouse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_mouse_injection"
+                android:textColor="?attr/raizoText"
+                android:textSize="14sp" />
+            <TextView style="@style/CardBody" android:layout_marginTop="4dp" android:text="@string/settings_mouse_hint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/settings_launcher_mode" />
+            <LinearLayout
+                android:id="@+id/launcherModes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/settings_ai" />
+            <EditText
+                android:id="@+id/aiUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/raizoInputDrawable"
+                android:hint="@string/settings_ai_url"
+                android:inputType="textUri"
+                android:padding="10dp"
+                android:textColor="?attr/raizoText"
+                android:textColorHint="?attr/raizoMuted"
+                android:textSize="13sp" />
+            <EditText
+                android:id="@+id/aiModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/raizoInputDrawable"
+                android:hint="@string/settings_ai_model"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="?attr/raizoText"
+                android:textColorHint="?attr/raizoMuted"
+                android:textSize="13sp" />
+            <EditText
+                android:id="@+id/aiKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/raizoInputDrawable"
+                android:hint="@string/settings_ai_key"
+                android:inputType="textPassword"
+                android:padding="10dp"
+                android:textColor="?attr/raizoText"
+                android:textColorHint="?attr/raizoMuted"
+                android:textSize="13sp" />
+            <Button
+                android:id="@+id/saveAi"
+                style="@style/SmallButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/settings_ai_save" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/backupBtn"
+                style="@style/SmallButton"
+                android:text="@string/settings_backup" />
+            <Button
+                android:id="@+id/restoreBtn"
+                style="@style/SmallButton"
+                android:layout_marginLeft="8dp"
+                android:text="@string/settings_restore" />
+            <Button
+                android:id="@+id/resetBtn"
+                style="@style/SmallButton"
+                android:layout_marginLeft="8dp"
+                android:text="@string/settings_reset" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

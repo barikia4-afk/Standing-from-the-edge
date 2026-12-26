@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            style="@style/CardBody"
+            android:text="@string/master_hint" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/shizuku_title" />
+            <TextView
+                android:id="@+id/shizukuStatus"
+                style="@style/CardBody"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/shizukuGrant"
+                    style="@style/SmallButton"
+                    android:text="@string/shizuku_request" />
+
+                <Button
+                    android:id="@+id/shizukuOpen"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/shizuku_open" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/permissions_title" />
+            <LinearLayout
+                android:id="@+id/permissionList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <!-- Direct jump to Android's Accessibility settings with a live
+                 On/Off state for the service this app needs. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/a11yState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/raizoText"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/openA11y"
+                    style="@style/SmallButton"
+                    android:layout_marginLeft="10dp"
+                    android:text="@string/a11y_open" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/restricted_title" />
+            <TextView style="@style/CardBody" android:layout_marginTop="6dp" android:text="@string/restricted_desc" />
+            <Button
+                android:id="@+id/openAppDetails"
+                style="@style/SmallButton"
+                android:layout_marginTop="10dp"
+                android:text="@string/open_app_details" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/testButton"
+                style="@style/SmallButton"
+                android:text="@string/run_self_test" />
+            <TextView
+                android:id="@+id/testResult"
+                style="@style/CardBody"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

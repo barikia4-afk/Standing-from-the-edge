@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/raizoBackground"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/raizoSurface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/entry_title"
+                android:textColor="?attr/raizoAccent"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/entry_subtitle"
+                android:textColor="?attr/raizoMuted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Explicit label: the Switch widget does not draw android:text, so
+             the master control used to appear empty at the top of the screen. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:singleLine="true"
+            android:text="@string/master_toggle"
+            android:textColor="?attr/raizoText"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/masterSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        android:background="?attr/raizoBorder" />
+
+    <FrameLayout
+        android:id="@+id/screenContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        android:background="?attr/raizoBorder" />
+
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="?attr/raizoSurface"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/tabHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/raizoButtonDrawable"
+            android:text="@string/tab_home"
+            android:textAllCaps="false"
+            android:textColor="?attr/raizoSurface"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabSlices"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="2dp"
+            android:layout_weight="1"
+            android:background="?attr/raizoButtonDrawable"
+            android:text="@string/tab_slices"
+            android:textAllCaps="false"
+            android:textColor="?attr/raizoSurface"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabLook"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="2dp"
+            android:layout_weight="1"
+            android:background="?attr/raizoButtonDrawable"
+            android:text="@string/tab_look"
+            android:textAllCaps="false"
+            android:textColor="?attr/raizoSurface"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabHandle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="2dp"
+            android:layout_weight="1"
+            android:background="?attr/raizoButtonDrawable"
+            android:text="@string/tab_handle"
+            android:textAllCaps="false"
+            android:textColor="?attr/raizoSurface"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabSettings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="2dp"
+            android:layout_weight="1"
+            android:background="?attr/raizoButtonDrawable"
+            android:text="@string/tab_settings"
+            android:textAllCaps="false"
+            android:textColor="?attr/raizoSurface"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

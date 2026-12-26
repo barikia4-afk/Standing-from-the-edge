@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/raizoSurface" />
+            <stroke android:width="1.5dp" android:color="?attr/raizoBorder" />
+            <corners android:radius="10dp" />
+            <padding android:left="14dp" android:top="12dp" android:right="14dp" android:bottom="12dp" />
+        </shape>
+    </item>
+</layer-list>
