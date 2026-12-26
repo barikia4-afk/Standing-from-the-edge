@@ -45,15 +45,31 @@ jobs:
       # Publish the same APK to a rolling "latest" release so there is always a
       # stable direct download link. The --clobber flag replaces the old asset,
       # and the shared debug keystore keeps every build updatable in place.
+      # Pull requests skip this step, and concurrent builds retry, so two runs
+      # uploading at the same time cannot fail the job.
       - name: Publish APK to the latest release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest app/build/outputs/apk/debug/*.apk --clobber
-          else
-            gh release create latest app/build/outputs/apk/debug/*.apk \
-              --title "Standing from the edge - debug APK" \
-              --notes "Installable debug APK built automatically by GitHub Actions from the newest green commit. Signed with the checked-in debug key, so each release installs as an update over the previous one." \
-              --target "$GITHUB_SHA"
-          fi
+          set -euo pipefail
+          publish() {
+            if gh release view latest >/dev/null 2>&1; then
+              gh release upload latest app/build/outputs/apk/debug/*.apk --clobber
+            else
+              gh release create latest app/build/outputs/apk/debug/*.apk \
+                --title "Standing from the edge - debug APK" \
+                --notes "Installable debug APK built automatically by GitHub Actions from the newest green commit. Signed with the checked-in debug key, so each release installs as an update over the previous one." \
+                --target "$GITHUB_SHA"
+            fi
+          }
+          for attempt in 1 2 3 4 5; do
+            if publish; then
+              echo "Published the APK to the latest release (attempt $attempt)."
+              exit 0
+            fi
+            echo "Attempt $attempt failed; another build may be uploading. Retrying in $((attempt * 10))s."
+            sleep $((attempt * 10))
+          done
+          echo "Could not publish the APK after 5 attempts." >&2
+          exit 1
