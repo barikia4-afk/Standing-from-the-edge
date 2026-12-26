@@ -24,22 +24,33 @@ All versions are exact and mutually compatible: AGP 8.13.2 requires Gradle 8.13+
 and JDK 17, supports compileSdk 36, and bundles R8 8.13.19 for Kotlin 2.3.
 Kotlin 2.3.21 supports AGP 8.2.2 through 8.13.x.
 
-## Upload to GitHub
+## Repository layout
 
-1. Create a new empty repository on GitHub (or use an existing one).
-2. Unzip this archive into an empty folder.
-3. Run:
+Every source file lives on the `main` branch, so a fresh clone or the GitHub
+web page shows the whole project and not just this README:
 
-   ```sh
-   git init
-   git add .
-   git commit -m "Standing from the edge"
-   git branch -M main
-   git remote add origin https://github.com/<your-user>/<your-repo>.git
-   git push -u origin main
-   ```
+```text
+.github/workflows/build.yml   CI: builds the debug APK on every push
+app/                          Android module (Kotlin + XML Views, AIDL, resources)
+app/src/main/java/...         29 Kotlin files: overlay, settings, launcher, ui, accessibility
+app/src/main/res/             layouts, drawables, values (strings, styles, themes)
+app/keystore/debug.keystore   fixed debug signing key
+gradle/ gradlew gradlew.bat   Gradle 8.14.3 wrapper
+build.gradle.kts              pinned AGP 8.13.2 / Kotlin 2.3.21 / SDK 36
+settings.gradle.kts           project name and module include
+```
 
-   Or drag the unzipped folder into GitHub Desktop / the GitHub web uploader.
+## Download the APK
+
+Open **Releases** and take `app-debug.apk` from the `latest` release, or use the
+direct link:
+
+```text
+https://github.com/barikia4-afk/Standing-from-the-edge/releases/download/latest/app-debug.apk
+```
+
+Every green build on `main` replaces that file, so the link is always the newest
+working APK.
 
 The checked-in `app/keystore/debug.keystore` (PKCS12, alias `androiddebugkey`,
 password `androiddebug`) signs every debug build from GitHub Actions with the
@@ -116,8 +127,12 @@ master switch, overlay service, permissions and Shizuku bridge.
   color and cursor trail.
 - **Handle**: choose one of eight distinct styles (Pill, Thread, Glow, Beads,
   Drop, Moon, Tab, Aurora), edit length, thickness, vertical position %,
-  visibility %, distance from edge, and "Stay above keyboard". Size syncing
-  between sides can be turned on or off.
+  visibility %, distance from edge, and "Stay above keyboard". Color can follow
+  the theme, be the flat accent color, use a high-contrast color, or a custom
+  picked color, and the swatch previews it live. "Same on both sides" mirrors
+  style and color to the other side. A floating bar at the bottom of the page
+  carries five shortcuts: edit the left side, edit the right side, previous
+  style, next style, and pick a color.
 - **Settings**: menu timeout, haptics, cursor speed, invert X / invert Y / both,
   trackpad zone, cursor auto-hide, real mouse injection, app launcher mode
   (Normal / Split / Freeform), AI endpoint, backup and restore, and full reset.
@@ -160,10 +175,11 @@ explains why.
 
 ## Android limitations and safe fallbacks
 
-- Android reserves the physical screen edge for system gesture navigation and
-  does not allow a third-party app to change the system-wide back gesture
-  exclusion zone. The handle windows are inset from the edge and their touch
-  strip is capped at about 200 dp along the edge so swipe-back keeps working.
+- The handle is drawn flush against the screen edge on both sides, and its touch
+  strip registers a back-gesture exclusion rect so a drag on the handle does not
+  trigger swipe-back. That exclusion is capped by Android at about 200 dp along
+  the edge, so swipe-back keeps working everywhere else. The "distance from edge"
+  setting only moves the pie menu anchor inward, never the handle itself.
 - Freeform windows depend on device support and developer options; otherwise
   the launcher falls back to a normal launch with a clear message.
 - Split screen / adjacent launching behaves as a normal launch when the device
